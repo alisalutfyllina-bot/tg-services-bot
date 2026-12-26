@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Каталог услуг</title>
+  <!-- SDK Telegram Mini Apps: даёт объект window.Telegram.WebApp -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- ?v=1 — меняйте цифру после правок, чтобы Telegram не показывал старую версию из кэша -->
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <!-- Предупреждение, если страницу открыли не так, как нужно -->
+  <div id="notice" class="notice" hidden></div>
+
+  <!-- ЭКРАН 1. Кто вы? -->
+  <section id="screen-home" class="screen">
+    <header class="hero">
+      <div class="hero__badge">Разработка под ключ</div>
+      <h1 class="hero__title">Лендинги, сайты и&nbsp;мини-приложения</h1>
+      <p class="hero__text">Выберите, кто вы, и я покажу подходящие услуги.</p>
+    </header>
+
+    <h2 class="section-title">Кто вы?</h2>
+    <div id="segments" class="segments"></div>
+
+    <button id="show-all" class="link-btn" type="button">Просто посмотреть все услуги →</button>
+  </section>
+
+  <!-- ЭКРАН 2. Каталог -->
+  <section id="screen-catalog" class="screen" hidden>
+    <div class="sticky-top">
+      <div id="segment-chip" class="chip-row"></div>
+      <nav id="tabs" class="tabs" role="tablist"></nav>
+    </div>
+    <p class="muted small pad">Отметьте услуги, которые интересны, и нажмите «Оставить заявку».</p>
+    <ul id="service-list" class="service-list"></ul>
+    <p id="empty" class="muted pad center" hidden>В этом разделе пока нет подходящих услуг.</p>
+  </section>
+
+  <!-- ЭКРАН 3. Заявка -->
+  <section id="screen-form" class="screen" hidden>
+    <h2 class="section-title">Заявка</h2>
+    <form id="lead-form" class="form" novalidate>
+      <label class="field">
+        <span class="field__label">Как вас зовут *</span>
+        <input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Имя" />
+        <span class="field__error" data-for="name"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Как с вами связаться *</span>
+        <input id="f-contact" name="contact" type="text" maxlength="100" placeholder="@username или телефон" />
+        <span class="field__error" data-for="contact"></span>
+      </label>
+
+      <label class="field field--select">
+        <span class="field__label">Кто вы</span>
+        <select id="f-segment" name="segment"></select>
+      </label>
+
+      <div class="field">
+        <span class="field__label">Выбранные услуги</span>
+        <div id="f-services" class="chips"></div>
+        <button id="add-services" class="link-btn small" type="button">+ Выбрать в каталоге</button>
+      </div>
+
+      <label class="field field--select">
+        <span class="field__label">Бюджет</span>
+        <select id="f-budget" name="budget">
+          <option>Пока не знаю</option>
+          <option>до 15 000 ₽</option>
+          <option>15 000 – 40 000 ₽</option>
+          <option>40 000 – 100 000 ₽</option>
+          <option>от 100 000 ₽</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Расскажите о задаче</span>
+        <textarea id="f-message" name="message" rows="4" maxlength="1000"
+          placeholder="Например: нужен сайт для записи учеников на уроки английского"></textarea>
+        <span class="field__counter"><span id="msg-count">0</span>/1000</span>
+      </label>
+
+      <label class="consent">
+        <input id="f-consent" type="checkbox" />
+        <span>Согласен(на) на обработку персональных данных в соответствии с
+          <a id="privacy-link" href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+      </label>
+      <span class="field__error" data-for="consent"></span>
+    </form>
+  </section>
+
+  <!-- Запасная кнопка для просмотра в обычном браузере (в Telegram используется нативная MainButton) -->
+  <div id="fallback-bar" class="fallback-bar" hidden>
+    <button id="fallback-main" class="btn-primary" type="button"></button>
+  </div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
