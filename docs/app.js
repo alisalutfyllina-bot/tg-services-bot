@@ -9,7 +9,9 @@
 
   // ---------------------------------------------------------------- Telegram
   const tg = window.Telegram && window.Telegram.WebApp;
-  const inTelegram = Boolean(tg && tg.initData);
+  // Внутри Telegram platform = ios / android / tdesktop / macos / web..., в обычном браузере — "unknown".
+  // initData для проверки не подходит: при запуске с кнопки клавиатуры Telegram его не передаёт.
+  const inTelegram = Boolean(tg && tg.platform && tg.platform !== "unknown");
   const MAX_BYTES = 4096; // лимит Telegram на данные sendData
 
   const supports = (v) => Boolean(tg && tg.isVersionAtLeast && tg.isVersionAtLeast(v));
@@ -218,7 +220,7 @@
 
   function renderForm() {
     // Подставляем имя и @username из Telegram (один раз)
-    if (!prefilled && inTelegram && tg.initDataUnsafe.user) {
+    if (!prefilled && inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user) {
       const u = tg.initDataUnsafe.user;
       $("#f-name").value = [u.first_name, u.last_name].filter(Boolean).join(" ").slice(0, 80);
       if (u.username) $("#f-contact").value = "@" + u.username;
@@ -327,7 +329,7 @@
       showNotice("Предпросмотр в браузере. Отправка заявок работает внутри Telegram.");
     }
     try {
-      const res = await fetch("services.json?v=1", { cache: "no-cache" });
+      const res = await fetch("services.json?v=2", { cache: "no-cache" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       state.data = await res.json();
     } catch (err) {
