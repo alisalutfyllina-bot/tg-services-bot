@@ -1,0 +1,17 @@
+# Секреты и данные клиентов — никогда не загружаем на GitHub
+.env
+data/
+*.db
+*.db-journal
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Системное
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
