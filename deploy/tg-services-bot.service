@@ -1,0 +1,26 @@
+# systemd-сервис: бот запускается сам при старте сервера и перезапускается при сбое.
+# Установка: sudo cp deploy/tg-services-bot.service /etc/systemd/system/
+[Unit]
+Description=Telegram bot: каталог услуг и заявки
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tgbot
+Group=tgbot
+WorkingDirectory=/opt/tg-services-bot
+ExecStart=/opt/tg-services-bot/.venv/bin/python -m bot.main
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+# Небольшая защита: бот может писать только в свою папку
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/tg-services-bot/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
